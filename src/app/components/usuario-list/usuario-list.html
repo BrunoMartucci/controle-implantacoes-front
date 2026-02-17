@@ -1,0 +1,40 @@
+<div class="container">
+
+  <div class="header">
+    <h2>Gerenciamento de Usuários</h2>
+    <button class="btn-primary">+ Novo Usuário</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Perfil</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let u of usuarios">
+        <td>{{ u.id }}</td>
+        <td>{{ u.nome }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.perfil }}</td>
+        <td>
+          <span [class.ativo]="u.ativo" [class.inativo]="!u.ativo">
+            {{ u.ativo ? 'Ativo' : 'Inativo' }}
+          </span>
+        </td>
+        <td>
+          <button class="btn-edit">Editar</button>
+          <button class="btn-delete">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>
